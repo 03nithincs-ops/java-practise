@@ -1,0 +1,38 @@
+package mypack;
+
+class MyThread extends Thread {
+    // Constructor
+    MyThread(String name) {
+        super(name); // Calling base class (Thread) constructor
+        start();     // Starting the thread
+    }
+
+    // run() method executes after start()
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Child Thread: " + i);
+            try {
+                Thread.sleep(500);
+            } catch (Exception e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+class ThreadDemo {
+    public static void main(String args[]) {
+        // Creating child thread object
+        MyThread t = new MyThread("My Child Thread");
+
+        // Main thread execution
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Main Thread: " + i);
+            try {
+                Thread.sleep(500);
+            } catch (Exception e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
