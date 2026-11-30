@@ -1,0 +1,28 @@
+package mypack;
+
+import java.util.Scanner;
+
+class MarksCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter marks of 3 subjects: ");
+        String m1 = sc.next();
+        String m2 = sc.next();
+        String m3 = sc.next();
+
+        // Convert String to Wrapper objects
+        Integer mark1 = Integer.valueOf(m1);
+        Integer mark2 = Integer.valueOf(m2);
+        Integer mark3 = Integer.valueOf(m3);
+
+        // Autoboxing/Unboxing during calculations
+        int total = mark1 + mark2 + mark3;
+        double average = total / 3.0;
+
+        System.out.println("Total Marks = " + total);
+        System.out.println("Average Marks = " + average);
+
+        sc.close();
+    }
+}
